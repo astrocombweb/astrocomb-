@@ -199,13 +199,13 @@ function rec(t){try{let r=JSON.parse(localStorage.getItem('ac_recent')||'[]').fi
 function recent(){try{return JSON.parse(localStorage.getItem('ac_recent')||'[]')}catch(e){return[]}}
 function fig(o,t,a){if(!a.img)return '';return `<figure style="display:none;margin:6px 0 16px"><img src="${a.img}" data-r="${a.u||''}" alt="${t}" style="width:100%;border-radius:14px;display:block" onload="this.parentNode.style.display='block'" onerror="if(this.dataset.r&&!this.dataset.t){this.dataset.t=1;this.src=this.dataset.r}else{this.parentNode.style.display='none'}"><figcaption style="font-size:13px;color:var(--mute);margin-top:8px">Photo credit: ${a.cr}. ${a.u?'<a href="'+a.u+'" target="_blank" rel="noopener noreferrer" style="color:var(--a)">Original image ↗</a>':''}</figcaption></figure>`}
 function openArt(t,lg){const o=TP.find(x=>x.t===t);if(!o)return;rec(t);lg=lg||LANG;const e=o.e,ae=ART[t],ag=e[5]?ART[e[5]]:null;
- const a=ae||ag,sh='en',el=false;
+ const a=ae||ag,sh='en',el=lg==='el';
  const ti=el?e[2]:e[1],sub=el?e[1]:e[2];
  const sw=`<div class="tabs" style="margin:0 0 12px"><button class="tab" data-lg="en" aria-selected="${!el}">EN</button><button class="tab" data-lg="el" aria-selected="${el}">ΕΛ</button></div>`;
  let body;
  if(a){const note=lg!==sh?`<p style="color:var(--a)">${lg==='el'?'Η ελληνική έκδοση θα προστεθεί σύντομα. Εμφανίζεται η αγγλική.':'The English version is coming soon. The Greek version is shown.'}</p>`:'';
   const fa=a.img?a:(ae&&ae.img?Object.assign({},a,{img:ae.img,cr:ae.cr,u:ae.u}):a);
-  body=note+fig(o,ti,fa)+(a.p||[]).map(x=>`<p>${x}</p>`).join('')+`<div class="src">${a.lbl||(el?'Πηγή':'Source')}: ${a.s}${a.urls?'<br>'+a.urls.map(u=>'<a href="'+u+'" target="_blank" rel="noopener noreferrer" style="color:var(--a);word-break:break-all">'+u+'</a>').join('<br>'):''}</div>`}
+  body=note+fig(o,ti,fa)+(el&&a.pEL?a.pEL:(a.p||[])).map(x=>`<p>${x}</p>`).join('')+`<div class="src">${a.lbl||(el?'Πηγή':'Source')}: ${a.s}${a.urls?'<br>'+a.urls.map(u=>'<a href="'+u+'" target="_blank" rel="noopener noreferrer" style="color:var(--a);word-break:break-all">'+u+'</a>').join('<br>'):''}</div>`}
  else body=art(HUE[o.c],ti)+`<p>${el?'Το άρθρο θα προστεθεί σύντομα. Θα γραφτεί αποκλειστικά από πηγές της NASA και της ESA και θα καταλήγει στις πηγές του.':'This article is coming soon. It will be written only from NASA and ESA sources and end with its sources.'}</p><div class="src">${el?'Προγραμματισμένες πηγές':'Planned sources'}: ${e[3]}</div>`;
  $('rc').innerHTML=`<div class="tag">${el?E[o.c][1]:E[o.c][0]}</div>${sw}<h3>${ti}</h3><div class="tag" style="color:var(--mute);margin-bottom:10px">${sub}</div>`+body;
  $('rc').querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>openArt(t,b.dataset.lg));
