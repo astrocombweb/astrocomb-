@@ -198,16 +198,16 @@ function art(h,label){let s=h*7,r=()=>(s=(s*16807)%2147483647)/2147483647,st='';
 function rec(t){try{let r=JSON.parse(localStorage.getItem('ac_recent')||'[]').filter(x=>x!==t);r.unshift(t);localStorage.setItem('ac_recent',JSON.stringify(r.slice(0,5)))}catch(e){}}
 function recent(){try{return JSON.parse(localStorage.getItem('ac_recent')||'[]')}catch(e){return[]}}
 const ARTICLE_HEROES={
- cmb:{img:"https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030100/a030133/planck_cmb.jpg",u:"https://science.nasa.gov/svs/oldest-light-in-the-universe/",cr:"ESA and the Planck Collaboration"},
- milky:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/pia18915-planck-polarizeddust-2.jpg",u:"https://science.nasa.gov/image-detail/pia18915-planck-polarizeddust-2/",cr:"ESA/NASA/JPL-Caltech"},
- galaxy:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/hubble-3.png",u:"https://science.nasa.gov/image-detail/hubble-9/",cr:"NASA, ESA and the Hubble Space Telescope team"},
- nebula:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/stsci-01ga76rm0c11w977jrhgj5j26x-2.png",u:"https://science.nasa.gov/image-detail/stsci-01ga76rm0c11w977jrhgj5j26x-2/",cr:"NASA, ESA, CSA, STScI and Webb ERO Production Team"},
- star:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/stsci-01f3n9k6pr8b5y9cz2qd7asqpt-1.png",u:"https://science.nasa.gov/image-detail/stsci-01f3n9k6pr8b5y9cz2qd7asqpt-2/",cr:"NASA, ESA and the Hubble Space Telescope team"},
- blackhole:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/nustar150108a-1.jpg",u:"https://science.nasa.gov/image-detail/nustar150108a-2/",cr:"NASA/JPL-Caltech"},
- pulsar:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/b1509-lg.jpeg",u:"https://science.nasa.gov/image-detail/a-1700-year-old-pulsar-and-its-nebula-located-about-17000-light-years-from-earth-3/",cr:"NASA/CXC"},
- exoplanet:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/2215-zombie-1280.jpg",u:"https://science.nasa.gov/image-detail/2215-zombie-1280/",cr:"NASA"},
- station:{img:"https://images-assets.nasa.gov/image/0201587/0201587~large.jpg",u:"https://science.nasa.gov/image-detail/amf-0201587/",cr:"NASA"},
- physics:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/fermi-bubble-graphic-final-for-print-4k.jpg",u:"https://science.nasa.gov/image-detail/fermi-bubble-graphic-final-for-print-4k/",cr:"NASA"}
+ cmb:{img:"https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030100/a030133/planck_cmb.jpg",u:"https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030100/a030133/planck_cmb.jpg",page:"https://science.nasa.gov/svs/oldest-light-in-the-universe/",cr:"ESA and the Planck Collaboration"},
+ milky:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/pia18915-planck-polarizeddust-2.jpg",u:"https://science.nasa.gov/wp-content/uploads/2023/09/pia18915-planck-polarizeddust-2.jpg",page:"https://science.nasa.gov/image-detail/pia18915-planck-polarizeddust-2/",cr:"ESA/NASA/JPL-Caltech"},
+ galaxy:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/hubble-3.png",u:"https://science.nasa.gov/wp-content/uploads/2023/09/hubble-3.png",page:"https://science.nasa.gov/image-detail/hubble-9/",cr:"NASA, ESA and the Hubble Space Telescope team"},
+ nebula:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/stsci-01ga76rm0c11w977jrhgj5j26x-2.png",u:"https://science.nasa.gov/wp-content/uploads/2023/09/stsci-01ga76rm0c11w977jrhgj5j26x-2.png",page:"https://science.nasa.gov/image-detail/stsci-01ga76rm0c11w977jrhgj5j26x-2/",cr:"NASA, ESA, CSA, STScI and Webb ERO Production Team"},
+ star:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/stsci-01f3n9k6pr8b5y9cz2qd7asqpt-1.png",u:"https://science.nasa.gov/wp-content/uploads/2023/09/stsci-01f3n9k6pr8b5y9cz2qd7asqpt-1.png",page:"https://science.nasa.gov/image-detail/stsci-01f3n9k6pr8b5y9cz2qd7asqpt-2/",cr:"NASA, ESA and the Hubble Space Telescope team"},
+ blackhole:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/nustar150108a-1.jpg",u:"https://science.nasa.gov/wp-content/uploads/2023/09/nustar150108a-1.jpg",page:"https://science.nasa.gov/image-detail/nustar150108a-2/",cr:"NASA/JPL-Caltech"},
+ pulsar:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/b1509-lg.jpeg",u:"https://science.nasa.gov/wp-content/uploads/2023/09/b1509-lg.jpeg",page:"https://science.nasa.gov/image-detail/a-1700-year-old-pulsar-and-its-nebula-located-about-17000-light-years-from-earth-3/",cr:"NASA/CXC"},
+ exoplanet:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/2215-zombie-1280.jpg",u:"https://science.nasa.gov/wp-content/uploads/2023/09/2215-zombie-1280.jpg",page:"https://science.nasa.gov/image-detail/2215-zombie-1280/",cr:"NASA"},
+ station:{img:"https://images-assets.nasa.gov/image/0201587/0201587~large.jpg",u:"https://images-assets.nasa.gov/image/0201587/0201587~large.jpg",page:"https://science.nasa.gov/image-detail/amf-0201587/",cr:"NASA"},
+ physics:{img:"https://science.nasa.gov/wp-content/uploads/2023/09/fermi-bubble-graphic-final-for-print-4k.jpg",u:"https://science.nasa.gov/wp-content/uploads/2023/09/fermi-bubble-graphic-final-for-print-4k.jpg",page:"https://science.nasa.gov/image-detail/fermi-bubble-graphic-final-for-print-4k/",cr:"NASA"}
 };
 function articleHero(o){
  const t=(o.t+" "+(o.e&&o.e[1]||"")+" "+(o.e&&o.e[2]||"")).toLowerCase();
@@ -216,7 +216,7 @@ function articleHero(o){
  if(/black hole|quasar|active galactic|agn|event horizon|accretion/.test(t))return ARTICLE_HEROES.blackhole;
  if(/pulsar|neutron star|magnetar/.test(t))return ARTICLE_HEROES.pulsar;
  if(/exoplanet|other planetary system|habitable world|astrobiology|life in the universe/.test(t))return ARTICLE_HEROES.exoplanet;
- if(/space mission|exploration|satellite|international space station|\biss\b|astronaut|cosmonaut|space industry|telecommunication|space telescope|telescope|observator|radio astronomy|spectroscop|redshift|history of astronomy|career/.test(t))return ARTICLE_HEROES.station;
+ if(/space mission|exploration|satellite|international space station|\\biss\\b|astronaut|cosmonaut|space industry|telecommunication|space telescope|telescope|observator|radio astronomy|spectroscop|redshift|history of astronomy|career/.test(t))return ARTICLE_HEROES.station;
  if(/nebula|star cluster|stellar|star formation|supernova|solar wind|stellar wind/.test(t))return ARTICLE_HEROES.nebula;
  if(/quantum|particle|electromagnet|magnetic field|nuclear physics|fusion|waves|optics|mechanics|gravity|gravitational|relativity|space-time|spacetime|causality|dimension|orbital/.test(t))return ARTICLE_HEROES.physics;
  if(/sun|space weather/.test(t))return ART["Sun"]||ARTICLE_HEROES.star;
@@ -231,8 +231,8 @@ function articleHero(o){
 function fig(o,t,a){
  const v=a&&a.img?a:articleHero(o);
  if(!v||!v.img)return '';
- const src=v.img,link=v.u||v.img;
- return `<figure style="margin:6px 0 18px"><img src="${src}" alt="${t} — NASA/ESA space image" loading="eager" style="width:100%;max-height:390px;object-fit:cover;border-radius:14px;display:block" onerror="this.parentNode.style.display='none'"><figcaption style="font-size:13px;color:var(--mute);margin-top:8px">Image credit: ${v.cr||"NASA"}. <a href="${link}" target="_blank" rel="noopener noreferrer" style="color:var(--a)">Image source ↗</a></figcaption></figure>`;
+ const src=v.img,backup=src.startsWith("http")?"":(v.u||""),link=v.page||v.u||v.img;
+ return `<figure style="margin:6px 0 18px"><img src="${src}" ${backup?'data-r="'+backup+'"':''} alt="${t} — NASA/ESA space image" loading="eager" style="width:100%;max-height:390px;object-fit:cover;border-radius:14px;display:block" onerror="if(this.dataset.r&&!this.dataset.t){this.dataset.t=1;this.src=this.dataset.r}else{this.parentNode.style.display='none'}"><figcaption style="font-size:13px;color:var(--mute);margin-top:8px">Image credit: ${v.cr||"NASA"}. <a href="${link}" target="_blank" rel="noopener noreferrer" style="color:var(--a)">Image source ↗</a></figcaption></figure>`;
 }
 function openArt(t,lg){const o=TP.find(x=>x.t===t);if(!o)return;rec(t);lg=lg||LANG;const e=o.e,ae=ART[t],ag=e[5]?ART[e[5]]:null;
  const a=ae||ag,sh='en',el=lg==='el';
