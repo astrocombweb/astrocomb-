@@ -89,9 +89,9 @@ input[type=range]{width:100%;accent-color:var(--a);margin:10px 0}
 <header><span class="logo">ASTROCOMB</span>
 <div class="sw"><input id="q" type="search" placeholder="Search 76 articles · Αναζήτηση…" autocomplete="off" aria-label="Search topics"><div id="res"></div></div>
 <button class="mb" id="lg" aria-label="Language">EN</button><button class="mb" id="rnd" aria-label="Random topic">🎲</button><button class="mb" id="mn">☰ MENU</button></header>
-<canvas id="gx" aria-label="Interactive galaxy of topic hexagons"></canvas>
+<canvas id="gx" tabindex="0" role="group" aria-label="Interactive galaxy of 76 clickable topic hexagons. Select a hexagon to open its article."></canvas>
 <div class="legend"><b id="cnt">0</b>hexagons<br><span style="color:var(--a)">◆</span> glowing = article ready</div>
-<div class="hint">Drag to spin · scroll to tilt · click a hexagon</div>
+<div class="hint">Click a glowing hexagon to open its article · drag to spin · scroll to tilt</div>
 <div id="tip"></div>
 
 <aside class="sheet" id="rd"><button class="x" data-close="rd" aria-label="Close">✕</button><div id="rc"></div></aside>
@@ -286,8 +286,16 @@ requestAnimationFrame(frame);
 const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 cv.addEventListener('pointerdown',e=>{drag=true;moved=0;[lx,ly]=pos(e);cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{[mx,my]=pos(e);if(drag){const dx=mx-lx,dy=my-ly;moved+=Math.abs(dx)+Math.abs(dy);vel=dx*.0035;rot+=dx*.0035;tilt=Math.max(.3,Math.min(1,tilt-dy*.003));lx=mx;ly=my}});
-cv.addEventListener('pointerup',()=>{drag=false;if(moved<6&&hov&&rdy(hov.e?hov:TP.find(x=>x.t===hov.t)))openArt(hov.t)});
-cv.addEventListener('pointerleave',()=>{mx=my=-999;drag=false});
+cv.addEventListener('pointerup',e=>{
+  const [px,py]=pos(e);mx=px;my=py;drag=false;
+  if(moved<8){
+    let target=null,dist=Infinity;
+    for(const n of nodes){if(!n.top)continue;const d=Math.hypot(px-n.x,py-n.y);if(d<=Math.max(18,n.z*1.65)&&d<dist){target=n;dist=d}}
+    if(target){const topic=TP.find(x=>x.t===target.t);if(topic&&rdy(topic))openArt(topic.t)}
+  }
+});
+cv.addEventListener('pointercancel',()=>{drag=false;mx=my=-999});
+cv.addEventListener('pointerleave',()=>{if(!drag){mx=my=-999}});
 cv.addEventListener('wheel',e=>{e.preventDefault();tilt=Math.max(.3,Math.min(1,tilt+e.deltaY*.0008))},{passive:false});
 // ---------- lab (experiments)
 const WD=[['Moon',.165],['Mars',.38],['Venus',.91],['Earth',1],['Saturn',1.07],['Jupiter',2.53]],Y=31557600,DD=[['Moon',1.28],['Sun',499],['Jupiter',2592],['Proxima b',4.24*Y],['Andromeda',2.5e6*Y]];
