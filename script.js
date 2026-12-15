@@ -187,8 +187,9 @@ function quizQ(){const q=Q[L*10+qi];
 function done(){V.innerHTML=`<div class="tag">${LV[L][0]} complete</div><h2>${sc} / 10</h2><p>${sc>=9?'Stellar work.':sc>=6?'Solid orbit. One more pass and you’ll nail it.':'Keep exploring the articles and try again.'}</p><button class="nx" id="ag">Try again</button> <button class="nx" id="hm" style="background:none;color:var(--ink);border:1px solid var(--line)">All levels</button>`;
   $('ag').onclick=()=>{qi=0;sc=0;quizQ()};$('hm').onclick=quizHome}
 function gal(){const seen=new Set(),L=[];TP.forEach(x=>{if(!rdy(x))return;const a=ART[x.t]||(x.e[5]&&ART[x.e[5]]);if(a&&a.img&&!seen.has(a.img)){seen.add(a.img);L.push([x,a])}});
- let k=0,h2='',n=4;while(k<L.length){h2+='<div class="row">'+L.slice(k,k+n).map(([x,a])=>`<button class="hx" data-t="${x.t}" aria-label="${ttl(x.t)}" style="background:#07071a"><img src="${a.img}" data-r="${a.u||''}" alt="" onerror="if(this.dataset.r&&!this.dataset.t){this.dataset.t=1;this.src=this.dataset.r}else{this.style.display='none'}"><span>${a.s.split(',')[0]} · ${ttl(x.t)}</span></button>`).join('')+'</div>';k+=n;n=n===4?3:4}
+ let k=0,h2='',n=4;while(k<L.length){h2+='<div class="row">'+L.slice(k,k+n).map(([x,a])=>`<button class="hx" data-t="${x.t}" aria-label="${ttl(x.t)}" style="background:#07071a"><img src="${a.img}" data-r="${a.u||''}" alt=""><span>${a.s.split(',')[0]} · ${ttl(x.t)}</span></button>`).join('')+'</div>';k+=n;n=n===4?3:4}
  V.innerHTML=`<h2>Photo comb</h2><p>Photographs and NASA visualizations from the written articles. Click a hexagon to open its article and see its credit.</p><div class="hr">${h2}</div>`;
+ V.querySelectorAll('.hx img').forEach(img=>img.addEventListener('error',function(){if(this.dataset.r&&!this.dataset.fallback){this.dataset.fallback='1';this.src=this.dataset.r}else{this.hidden=true}}));
  V.querySelectorAll('.hx').forEach(b=>b.onclick=()=>{$('ov').classList.remove('open');openArt(b.dataset.t)})}
 $('lbx').onclick=()=>$('lb').classList.remove('open');
 // ---------- galaxy
@@ -269,6 +270,15 @@ const lets=[...document.querySelectorAll('#ttl span span')];
 addEventListener('pointermove',e=>{for(const l of lets){const r=l.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.x+r.width/2),e.clientY-(r.y+r.height/2)),k=Math.max(0,1-d/150);l.style.transform=`translateY(${-k*16}px) scale(${1+k*.15})`;l.style.color=k>.45?'var(--a)':''}});
 $('lg').onclick=()=>{LANG=LANG==='en'?'el':'en';$('lg').textContent=LANG==='en'?'EN':'ΕΛ';if($('ov').classList.contains('open'))view()};
 
+
+
+/* Ensure links opened in a new tab cannot access the opener window. */
+const protectExternalTabs = () => document.querySelectorAll('a[target="_blank"]').forEach((a) => {
+  const rel = new Set((a.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
+  rel.add('noopener'); rel.add('noreferrer'); a.setAttribute('rel', [...rel].join(' '));
+});
+protectExternalTabs();
+new MutationObserver(protectExternalTabs).observe(document.documentElement, { childList: true, subtree: true });
 
 /* Privacy controls and visitor form. Analytics is activated only after opt-in. */
 (() => {
