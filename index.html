@@ -16,7 +16,10 @@
 <header><span class="logo">ASTROCOMB</span>
 <div class="sw"><input id="q" type="search" placeholder="Search 76 articles · Αναζήτηση…" autocomplete="off" aria-label="Search topics"><div id="res"></div></div>
 <button class="mb" id="lg" aria-label="Language">EN</button><button class="mb" id="rnd" aria-label="Random topic">🎲</button><button class="mb" id="mn">☰ MENU</button></header>
-<main class="home-honeycomb"><div class="honeycomb-heading"><p class="eyebrow">ASTRONOMY · NASA · ESA</p><h1>Explore the Universe</h1><p class="honeycomb-intro">Choose a hexagon to open its astronomy article. Every tile is clickable and available in English and Greek.</p><p class="honeycomb-total"><strong id="topic-count">76</strong> topics · Θέματα</p></div><div id="honeycomb" class="honeycomb" aria-label="Clickable astronomy article honeycomb"></div></main>
+<canvas id="gx" tabindex="0" role="group" aria-label="Interactive galaxy of 76 clickable topic hexagons. Select a hexagon to open its article."></canvas>
+<div class="legend"><b id="cnt">0</b>hexagons<br><span style="color:var(--a)">◆</span> glowing = article ready</div>
+<div class="hint">Click a glowing hexagon to open its article · drag to spin · scroll to tilt</div>
+<div id="tip"></div>
 
 <aside class="sheet" id="rd"><button class="x" data-close="rd" aria-label="Close">✕</button><div id="rc"></div></aside>
 
