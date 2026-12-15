@@ -287,7 +287,7 @@ new MutationObserver(protectExternalTabs).observe(document.documentElement, { ch
   "use strict";
   const CONSENT_KEY = "astrocomb-cookie-choice-v1";
   const ANALYTICS_CODE = "YOUR_GOATCOUNTER_CODE"; // Replace with the subdomain code from GoatCounter.
-  const FORM_ENDPOINT = "https://formspree.io/f/YOUR_FORMSPREE_ID"; // Replace after creating your Formspree form.
+  const FORM_ENDPOINT = "https://formspree.io/f/xrpkkjlz"; // Private visitor messages are delivered by Formspree.
   const banner = document.getElementById("cookie-consent");
   const savedChoice = () => { try { return localStorage.getItem(CONSENT_KEY); } catch (_) { return null; } };
   const setChoice = (choice) => {
