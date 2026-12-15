@@ -188,11 +188,43 @@ function quizQ(){const q=Q[L*10+qi];
     $('nx').onclick=()=>{qi++;qi<10?quizQ():done()}})}
 function done(){V.innerHTML=`<div class="tag">${LV[L][0]} complete</div><h2>${sc} / 10</h2><p>${sc>=9?'Stellar work.':sc>=6?'Solid orbit. One more pass and you’ll nail it.':'Keep exploring the articles and try again.'}</p><button class="nx" id="ag">Try again</button> <button class="nx" id="hm" style="background:none;color:var(--ink);border:1px solid var(--line)">All levels</button>`;
   $('ag').onclick=()=>{qi=0;sc=0;quizQ()};$('hm').onclick=quizHome}
-function gal(){const seen=new Set(),L=[];TP.forEach(x=>{if(!rdy(x))return;const a=ART[x.t]||(x.e[5]&&ART[x.e[5]]);if(a&&a.img&&!seen.has(a.img)){seen.add(a.img);L.push([x,a])}});
- let k=0,h2='',n=4;while(k<L.length){h2+='<div class="row">'+L.slice(k,k+n).map(([x,a])=>`<button class="hx" data-t="${x.t}" aria-label="${ttl(x.t)}" style="background:#07071a"><img src="${a.img}" data-r="${a.u||''}" alt=""><span>${a.s.split(',')[0]} · ${ttl(x.t)}</span></button>`).join('')+'</div>';k+=n;n=n===4?3:4}
- V.innerHTML=`<h2>Photo comb</h2><p>Photographs and NASA visualizations from the written articles. Click a hexagon to open its article and see its credit.</p><div class="hr">${h2}</div>`;
- V.querySelectorAll('.hx img').forEach(img=>img.addEventListener('error',function(){if(this.dataset.r&&!this.dataset.fallback){this.dataset.fallback='1';this.src=this.dataset.r}else{this.hidden=true}}));
- V.querySelectorAll('.hx').forEach(b=>b.onclick=()=>{$('ov').classList.remove('open');openArt(b.dataset.t)})}
+const PHOTO_COMB=[
+ {t:"Webb's Tarantula Nebula",src:"https://science.nasa.gov/wp-content/uploads/2023/09/stsci-01ga76rm0c11w977jrhgj5j26x-2.png",credit:"NASA, ESA, CSA, STScI",agency:"NASA / ESA",page:"https://science.nasa.gov/image-detail/stsci-01ga76rm0c11w977jrhgj5j26x-2/"},
+ {t:"AG Carinae",src:"https://science.nasa.gov/wp-content/uploads/2023/09/stsci-01f3n9k6pr8b5y9cz2qd7asqpt-1.png",credit:"NASA, ESA, Hubble",agency:"NASA / ESA",page:"https://science.nasa.gov/image-detail/stsci-01f3n9k6pr8b5y9cz2qd7asqpt-2/"},
+ {t:"Westerlund 2 star cluster",src:"https://science.nasa.gov/wp-content/uploads/2023/09/stsci-01evvcb2xhgzxymwp0n0mfkz4y-2.png",credit:"NASA, ESA, Hubble",agency:"NASA / ESA",page:"https://science.nasa.gov/image-detail/stsci-01evvcb2xhgzxymwp0n0mfkz4y-2/"},
+ {t:"Pillars of Creation",src:"https://science.nasa.gov/wp-content/uploads/2023/09/hubble-pilars.png",credit:"NASA, ESA, Hubble",agency:"NASA / ESA",page:"https://science.nasa.gov/image-detail/hubble-pilars/"},
+ {t:"Crab Nebula",src:"https://science.nasa.gov/wp-content/uploads/2023/09/crab-lg.jpeg",credit:"NASA/CXC/SAO; NASA/STScI; NASA/JPL-Caltech",agency:"NASA",page:"https://science.nasa.gov/image-detail/a-new-composite-image-of-the-crab-nebula-features-x-rays-from-chandra-optical-data-from-hubble-and-infrared-data-from-spitzer-3/"},
+ {t:"Spiral galaxy M81 — infrared",src:"https://science.nasa.gov/wp-content/uploads/2023/09/ssc2019-15b-med.jpg",credit:"NASA/JPL-Caltech",agency:"NASA",page:"https://science.nasa.gov/image-detail/the-magnificent-spiral-arms-of-the-nearby-galaxy-messier-81-are-highlighted-in-this-image-from-nasas-spitzer-space-telescope-this-spitzer-infrared-image-is-a-composite-mosaic-combining-data-from-th-3/"},
+ {t:"Andromeda Galaxy",src:"https://science.nasa.gov/wp-content/uploads/2023/09/m31-layered-uv-and-optical.jpg",credit:"NASA/Swift; NASA/GALEX; Hubble",agency:"NASA",page:"https://science.nasa.gov/image-detail/m31-layered-uv-and-optical/"},
+ {t:"Hubble Ultra Deep Field",src:"https://science.nasa.gov/wp-content/uploads/2023/09/hubble-3.png",credit:"NASA, ESA, Hubble",agency:"NASA / ESA",page:"https://science.nasa.gov/image-detail/hubble-9/"},
+ {t:"Black-hole host galaxies",src:"https://science.nasa.gov/wp-content/uploads/2023/09/nustar160728a-1.jpg",credit:"NASA/JPL-Caltech",agency:"NASA",page:"https://science.nasa.gov/image-detail/nustar160728a-2/"},
+ {t:"Milky Way — polarized dust",src:"https://science.nasa.gov/wp-content/uploads/2023/09/pia18915-planck-polarizeddust-2.jpg",credit:"ESA/NASA/JPL-Caltech",agency:"ESA / NASA",page:"https://science.nasa.gov/image-detail/pia18915-planck-polarizeddust-2/"},
+ {t:"Mercury",src:"https://science.nasa.gov/wp-content/uploads/2023/05/mercury-from-messenger-pia15160-1920x640-1.jpg",credit:"NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",agency:"NASA",page:"https://science.nasa.gov/mercury/"},
+ {t:"Venus",src:"https://science.nasa.gov/wp-content/uploads/2024/03/venus-mariner-10-pia23791-fig2-16x9-1.jpg",credit:"NASA/JPL-Caltech",agency:"NASA",page:"https://science.nasa.gov/venus/"},
+ {t:"Earth",src:"https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002131/GSFC_20171208_Archive_e002131~large.jpg",credit:"NASA",agency:"NASA",page:"https://images.nasa.gov/"},
+ {t:"Mars",src:"https://science.nasa.gov/wp-content/uploads/2024/03/mars-full-globe-16x9-1.jpg",credit:"NASA/JPL-Caltech",agency:"NASA",page:"https://science.nasa.gov/mars/"},
+ {t:"Jupiter",src:"https://science.nasa.gov/wp-content/uploads/2024/03/jupiter-marble-pia22946-16x9-1.jpg",credit:"NASA/JPL-Caltech/SwRI/MSSS",agency:"NASA",page:"https://science.nasa.gov/jupiter/"},
+ {t:"Saturn",src:"https://science.nasa.gov/wp-content/uploads/2024/03/saturn-farewell-pia21345.jpg",credit:"NASA/JPL-Caltech/Space Science Institute",agency:"NASA",page:"https://science.nasa.gov/saturn/"},
+ {t:"Uranus",src:"https://assets.science.nasa.gov/content/dam/science/cds/general/images/2024/03/uranus-pia18182-16x9-1.jpg",credit:"NASA, ESA, and M. Showalter",agency:"NASA / ESA",page:"https://science.nasa.gov/uranus/"},
+ {t:"Neptune",src:"https://science.nasa.gov/wp-content/uploads/2024/03/pia01492-neptune-full-disk-16x9-1.jpg",credit:"NASA/JPL",agency:"NASA",page:"https://science.nasa.gov/neptune/"},
+ {t:"The Sun",src:"https://science.nasa.gov/wp-content/uploads/2023/10/sun-gallery.jpg",credit:"NASA",agency:"NASA",page:"https://science.nasa.gov/sun/"},
+ {t:"Pinwheel Galaxy (M101)",src:"https://cdn.esahubble.org/archives/images/screen/heic0602a.jpg",credit:"ESA/Hubble & NASA",agency:"ESA / NASA",page:"https://esahubble.org/images/heic0602a/"},
+ {t:"Jupiter — Hubble view",src:"https://cdn.esahubble.org/archives/images/screen/opo9113b.jpg",credit:"NASA/ESA",agency:"ESA / NASA",page:"https://esahubble.org/images/opo9113b/"},
+ {t:"Sombrero Galaxy",src:"https://cdn.esahubble.org/archives/images/screen/heic2506a.jpg",credit:"ESA/Hubble & NASA, K. Noll",agency:"ESA / NASA",page:"https://esahubble.org/images/heic2506a/"},
+ {t:"Galaxy IC 486",src:"https://cdn.esahubble.org/archives/images/screen/potm2603a.jpg",credit:"ESA/Hubble & NASA, M. J. Koss, A. J. Barth",agency:"ESA / NASA",page:"https://esahubble.org/images/potm2603a/"},
+ {t:"Spiral galaxy M81 — Hubble",src:"https://cdn.esahubble.org/archives/images/screen/opo1438b.jpg",credit:"NASA, ESA, A. Zezas, A. Filippenko; Hubble Heritage Team",agency:"ESA / NASA",page:"https://esahubble.org/images/opo1438b/"}
+];
+function gal(){
+ const rows=[];let k=0,n=4;
+ while(k<PHOTO_COMB.length){rows.push('<div class="row">'+PHOTO_COMB.slice(k,k+n).map((p,i)=>{const index=k+i;return '<button class="hx" type="button" data-photo="'+index+'" aria-label="Enlarge '+p.t+'" style="background:#07071a"><img src="'+p.src+'" alt="'+p.t+' — '+p.agency+' space photograph" loading="lazy"><span>'+p.t+'</span></button>'}).join('')+'</div>');k+=n;n=n===4?3:4}
+ V.innerHTML='<h2>Photo comb</h2><p>NASA and ESA space photographs only. The gallery excludes portraits, people, faces and images with visible lettering. Select any hexagon to enlarge the photograph and view its image credit.</p><div class="hr">'+rows.join('')+'</div>';
+ V.querySelectorAll('.hx').forEach(b=>b.onclick=()=>{
+  const p=PHOTO_COMB[Number(b.dataset.photo)],big=$('lbi'),caption=$('lbt');
+  big.style.backgroundImage='url("'+p.src+'")';big.style.backgroundSize='contain';big.style.backgroundPosition='center';big.style.backgroundRepeat='no-repeat';big.style.backgroundColor='#02020a';
+  caption.innerHTML='<strong>'+p.t+'</strong><br>Image credit: '+p.credit+'<br><a href="'+p.page+'" target="_blank" rel="noopener noreferrer" style="color:var(--a)">Open official '+p.agency+' image page ↗</a>';
+  $('lb').classList.add('open');
+ });
+}
 $('lbx').onclick=()=>$('lb').classList.remove('open');
 // ---------- galaxy
 const nodes=[];let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
