@@ -164,7 +164,8 @@ $('q').oninput=e=>{const v=e.target.value.trim().toLowerCase();qs=v;const r=$('r
   r.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{r.style.display='none';openArt(b.dataset.t)})};
 // ---------- menu views
 const V=$('v');let tab='a';
-function view(){tab==='a'?arts():tab==='q'?quizHome():tab==='l'?lab():tab==='s'?srcs():gal()}
+function view(){tab==='a'?arts():tab==='q'?quizHome():tab==='l'?lab():tab==='s'?srcs():tab==='r'?review():gal()}
+ function review(){V.innerHTML='';const panel=document.getElementById('visitor-feedback');if(panel){V.appendChild(panel);panel.hidden=false;}else{V.innerHTML='<h2>Review</h2><p>The review form is unavailable. Please refresh the page.</p>';}}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));view()});
 $('mn').onclick=()=>{$('ov').classList.add('open');view()};
 function arts(){const rc=recent();const n=TP.filter(rdy).length;
