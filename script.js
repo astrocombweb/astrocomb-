@@ -138,7 +138,7 @@ function fig(o,t,a){
  const v=a&&a.img?a:articleHero(o);
  if(!v||!v.img)return '';
  const src=v.img,backup=src.startsWith("http")?"":(v.u||""),link=v.page||v.u||v.img;
- return `<figure style="margin:6px 0 18px"><img src="${src}" ${backup?'data-r="'+backup+'"':''} alt="${t} — NASA/ESA space image" loading="eager" style="width:100%;max-height:390px;object-fit:cover;border-radius:14px;display:block" onerror="if(this.dataset.r&&!this.dataset.t){this.dataset.t=1;this.src=this.dataset.r}else{this.parentNode.style.display='none'}"><figcaption style="font-size:13px;color:var(--mute);margin-top:8px">Image credit: ${v.cr||"NASA"}. <a href="${link}" target="_blank" rel="noopener noreferrer" style="color:var(--a)">Image source ↗</a></figcaption></figure>`;
+ return `<figure style="margin:6px 0 18px"><img src="${src}" ${backup?'data-r="'+backup+'"':''} alt="${t} — NASA/ESA space image" loading="eager" style="width:100%;max-height:390px;object-fit:cover;border-radius:14px;display:block"><figcaption style="font-size:13px;color:var(--mute);margin-top:8px">Image credit: ${v.cr||"NASA"}. <a href="${link}" target="_blank" rel="noopener noreferrer" style="color:var(--a)">Image source ↗</a></figcaption></figure>`;
 }
 function openArt(t,lg){const o=TP.find(x=>x.t===t);if(!o)return;rec(t);lg=lg||LANG;const e=o.e,ae=ART[t],ag=e[5]?ART[e[5]]:null;
  const aEN=ae||ag,el=lg==='el',a=el?(ART_EL[t]||ART_EL[e[5]]||aEN):aEN;
@@ -151,6 +151,7 @@ function openArt(t,lg){const o=TP.find(x=>x.t===t);if(!o)return;rec(t);lg=lg||LA
   body=fig(o,ti,fa)+(a.p||[]).map(x=>`<p>${x}</p>`).join('')+`<div class="src">${el?'Επίσημες πηγές':'Sources'}: ${(aEN&&aEN.s)||a.s}${urls.length?'<br>'+urls.map(u=>'<a href="'+u+'" target="_blank" rel="noopener noreferrer" style="color:var(--a);word-break:break-all">'+u+'</a>').join('<br>'):''}</div>`}
  else body=fig(o,ti,null)+art(HUE[o.c],ti)+`<p>${el?'Το άρθρο θα προστεθεί σύντομα. Θα γραφτεί αποκλειστικά από πηγές της NASA και της ESA και θα καταλήγει στις πηγές του.':'This article is coming soon. It will be written only from NASA and ESA sources and end with its sources.'}</p><div class="src">${el?'Προγραμματισμένες πηγές':'Planned sources'}: ${e[3]}</div>`;
  $('rc').innerHTML=`<div class="tag">${el?E[o.c][1]:E[o.c][0]}</div>${sw}<h3>${ti}</h3><div class="tag" style="color:var(--mute);margin-bottom:10px">${sub}</div>`+body;
+ $('rc').querySelectorAll('img[data-r]').forEach(img=>img.addEventListener('error',function(){if(this.dataset.r&&!this.dataset.fallback){this.dataset.fallback='1';this.src=this.dataset.r}else{this.closest('figure')?.remove()}}));
  $('rc').querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>openArt(t,b.dataset.lg));
  $('rd').classList.add('open')}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('open'));
